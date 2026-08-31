@@ -71,8 +71,7 @@ VE3ABC>APRS,{CALL}-W*,qAR,{CALL}:=4905.40N/08058.20W-via {CALL}-W {BAND} WiFi po
 
 So on the map the operator is not a plain internet position — the packet visibly
 travelled **operator → {CALL}-W → APRS-IS**. Being connected to your WiFi *is*
-their APRS path, and the link itself shows up. That is exactly the effect you were
-after.
+their APRS path, and the link itself shows up. 
 
 ### Why this is legitimate
 
