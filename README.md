@@ -7,7 +7,7 @@ Ontario, and built so any ham can run it: enter your callsign and position once,
 and everything follows.
 
 **This is not network authentication.** Your captive portal decides who gets on
-the WiFi; it just redirects the browser here. HamPortal is the *welcome page* —
+the WiFi; (A simple user provided wildcard DNS static entry can do the job) it just redirects the browser here. HamPortal is the *welcome page* —
 where an operator says who they are, where they are, and whether they'd like
 your station to put them on APRS.
 
@@ -361,12 +361,6 @@ coordinates the portal hands over are exactly what the propagation model needs t
 place the operator.
 
 It is also an ordinary soundcard digital-modes suite if you wire a radio to it.
-
-**The one caveat:** the grayline map and the space-weather panel fetch from NOAA,
-so those two need the gateway to pass them through — the same problem `tiles.php`
-solves for map tiles, if you want to extend it. The modes, the waterfall and the
-Online Link itself run entirely between browsers and need nothing external.
-
 ---
 
 ## Big-file transfer: picking a File Drop
