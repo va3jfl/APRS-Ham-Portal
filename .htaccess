@@ -1,0 +1,23 @@
+# VA3JFL portal -- Apache hardening.
+# Nothing here is required for the portal to run; it just keeps the data
+# directory and the library sources out of reach from a browser.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Serve the welcome page for the usual captive-portal probe URLs so phones
+  # and laptops pop the "sign in to network" sheet instead of reporting
+  # "no internet". Your gateway may already do this -- harmless either way.
+  RewriteRule ^(generate_204|gen_204|hotspot-detect\.html|ncsi\.txt|connecttest\.txt|success\.txt|library/test/success\.html)$ /index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "no-referrer"
+</IfModule>
+
+# Never serve raw JSON state or the log.
+<FilesMatch "\.(json|log|lock)$">
+  Require all denied
+</FilesMatch>
+
+DirectoryIndex index.php index.html
