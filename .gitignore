@@ -1,0 +1,11 @@
+# runtime state -- never commit a station's config, sessions, passcode or cache
+data/*
+!data/.htaccess
+!data/index.html
+!data/uploads/
+data/uploads/*
+!data/uploads/index.html
+assets/tiles/
+*.tmp*
+.DS_Store
+Thumbs.db
