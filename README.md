@@ -6,6 +6,56 @@ web server. Written for **VA3JFL-W**, an open 900 MHz network in Cochrane,
 Ontario, and built so any ham can run it: enter your callsign and position once,
 and everything follows.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <b>Welcome & Sign-In Portal</b><br>
+      <img src="screenshots/welcome%20Page.png" alt="Welcome Page" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <b>APRS Setup & Opt-In</b><br>
+      <img src="screenshots/welcome%20Page%202.png" alt="Welcome Page 2" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>Portal Features & Tools</b><br>
+      <img src="screenshots/welcome%20Page%203.png" alt="Welcome Page 3" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <b>Beacon Kiosk Screen</b><br>
+      <img src="screenshots/4-beacon-page.png" alt="Beacon Page" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>Sysop Console & Logs</b><br>
+      <img src="screenshots/1-console.png" alt="Sysop Console" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <b>APRS Gateway Settings</b><br>
+      <img src="screenshots/2-aprs-tab.png" alt="APRS Tab" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>Station Position Coordinates</b><br>
+      <img src="screenshots/3-station-map.png" alt="Station Map" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <b>Live Operator Map</b><br>
+      <img src="screenshots/5-maptab2.png" alt="Operator Map" width="100%">
+    </td>
+  </tr>
+</table>
+<br>
+
+
+
+
+
 **This is not network authentication.** Your captive portal decides who gets on
 the WiFi; (A simple user provided wildcard DNS static entry can do the job) it just redirects the browser here. HamPortal is the *welcome page* 
 where an operator says who they are, where they are, and whether they'd like
