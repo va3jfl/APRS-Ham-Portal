@@ -1,0 +1,32 @@
+# --- never compress or cache the test endpoints -----------------------------
+# Compression would make the measured speed meaningless.
+<IfModule mod_env.c>
+    SetEnv no-gzip 1
+    SetEnv dont-vary 1
+</IfModule>
+<IfModule mod_deflate.c>
+    SetEnvIfNoCase Request_URI \.(php)$ no-gzip dont-vary
+</IfModule>
+<IfModule mod_headers.c>
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+</IfModule>
+
+# --- room for large upload chunks ------------------------------------------
+# These only take effect when PHP runs as an Apache module (php8apache2_4.dll,
+# which is the normal XAMPP / WampServer setup). If you run PHP as FastCGI or
+# php-cgi, Apache ignores them - edit php.ini instead. See README.md.
+<IfModule mod_php.c>
+    php_value post_max_size 128M
+    php_value upload_max_filesize 128M
+    php_value memory_limit 256M
+    php_value max_execution_time 120
+    php_value max_input_time 120
+</IfModule>
+<IfModule mod_php7.c>
+    php_value post_max_size 128M
+    php_value upload_max_filesize 128M
+    php_value memory_limit 256M
+    php_value max_execution_time 120
+    php_value max_input_time 120
+</IfModule>
