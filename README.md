@@ -1,13 +1,13 @@
 # HamPortal
 
 A welcome portal and APRS iGate for amateur-radio WiFi networks. Plain PHP,
-flat files, no database, no cron, no command line — runs on a Windows or Linux
+flat files, no database, no cron, no command line. Runs on a Windows or Linux
 web server. Written for **VA3JFL-W**, an open 900 MHz network in Cochrane,
 Ontario, and built so any ham can run it: enter your callsign and position once,
 and everything follows.
 
 **This is not network authentication.** Your captive portal decides who gets on
-the WiFi; (A simple user provided wildcard DNS static entry can do the job) it just redirects the browser here. HamPortal is the *welcome page* —
+the WiFi; (A simple user provided wildcard DNS static entry can do the job) it just redirects the browser here. HamPortal is the *welcome page* 
 where an operator says who they are, where they are, and whether they'd like
 your station to put them on APRS.
 
@@ -22,7 +22,7 @@ read as your own callsign.
    status message.
 2. **A position.** Typed as decimal or degrees-and-minutes, clicked on a map, or
    read from the device's GPS. The map is drawn from scratch on a canvas, so it
-   works with **no internet at all** — coordinate graticule, range rings from the
+   works with **no internet at all**  Coordinate graticule, range rings from the
    station, live distance and bearing.
 3. **An APRS passcode — optional.** Used *only* to confirm the callsign belongs to
    the person typing it. It is checked on your box with the standard published
@@ -32,7 +32,7 @@ read as your own callsign.
 **The station page** (`portal.php`) is what they land on:
 
 - A live sidebar of every signed-in operator, with distance and bearing.
-- Click anyone for direct messaging, file transfer, and — the useful bit —
+- Click anyone for direct messaging, file transfer, and the useful bit —
   **their IP address**.
 - A tab explaining how to use ordinary TCP/IP services between each other: SSH,
   web servers, SMB shares, Mumble, SIP, `rigctld`, fldigi, WSJT-X, AX.25 over IP,
@@ -69,15 +69,15 @@ VE3ABC>APRS,{CALL}-W*,qAR,{CALL}:=4905.40N/08058.20W-via {CALL}-W {BAND} WiFi po
 - `{CALL}-W*` is a **used digipeater** in the path. That is the {BAND} link.
 - `qAR,{CALL}` says which gateway put the packet onto APRS-IS.
 
-So on the map the operator is not a plain internet position — the packet visibly
+So on the map the operator is not a plain internet position.The packet visibly
 travelled **operator → {CALL}-W → APRS-IS**. Being connected to your WiFi *is*
 their APRS path, and the link itself shows up. 
 
 ### Why this is legitimate
 
 An iGate does not need the originating station's passcode. It gates packets it
-hears, under its own credentials, and identifies itself in the `q` construct —
-that is what `qAR` is *for*. The operator's consent is captured at the portal
+hears, under its own credentials, and identifies itself in the `q` construct.
+That is what `qAR` is *for*. The operator's consent is captured at the portal
 (they tick the box), the gateway identifies itself honestly, and nothing is
 forged. Their own passcode is used for the one thing it is genuinely good for
 locally: proving they own the callsign.
@@ -97,14 +97,14 @@ on aprs.fi, try **position**.
 ## Keeping it on the air: the Beacon page
 
 `/kiosk.php` is the Beacon page. **While it is open in a browser, the station
-beacons.** It asks the gateway every 15 seconds to run the beacon cycle — the
+beacons.** It asks the gateway every 15 seconds to run the beacon cycle. The
 station's own position every 60 s, opted-in operators on their interval or
-immediately after they move — and the gateway makes the APRS-IS connection.
+immediately after they move and the gateway makes the APRS-IS connection.
 Close the page and the beacons stop; open it and they resume.
 
 Open it once from the sysop console, bookmark the address it shows you (it
-carries a key, so it needs no login), and leave it open on a PC that stays on —
-the gateway PC is the natural choice. It keeps the screen awake where the
+carries a key, so it needs no login), and leave it open on a PC that stays on.
+The gateway PC is the natural choice. It keeps the screen awake where the
 browser allows it. To have it come back by itself after a reboot on Windows,
 put a shortcut to that address in the Startup folder (`Win+R`, `shell:startup`).
 
@@ -132,7 +132,7 @@ no command line, no cron.
    ```
 
 2. **Open the sysop console** at `/admin/index.php` (every page links it in
-   the footer). The default password is **`changeme`** — the console nags until
+   the footer). The default password is **`changeme`**  The console nags until
    you change it (Security tab).
 
 3. **First run: enter your callsign and click the map.** That is the whole
@@ -145,11 +145,11 @@ no command line, no cron.
    everything that still uses them; overtype a field with plain text and it
    stays as typed. The console shows "Currently reads: …" under each such field.
 
-4. **Enter your APRS-IS passcode** — APRS gateway tab, top field. It validates
+4. **Enter your APRS-IS passcode**  APRS gateway tab, top field. It validates
    as you type: green border, correct; red, wrong. It is the passcode for
    `{CALL}` (the `-W` shares it, since passcodes derive from the base call).
 
-5. **Prove it works, in order** — same tab:
+5. **Prove it works, in order**  same tab:
    - **1 · Test the connection** logs in to APRS-IS with your passcode and
      shows the server's own `logresp … verified` line. *Nothing is
      transmitted.* Run this first; it tests the settings as last saved.
@@ -171,7 +171,7 @@ no command line, no cron.
 - Each opted-in operator is reported every **2 minutes** by default
   (Per-operator interval, APRS gateway tab; floor 30 s).
 - **A position change is reported on the next beacon cycle** — seconds, not
-  the standing interval — whether it came from the edit page, the map, or GPS.
+  the standing interval, whether it came from the edit page, the map, or GPS.
 - Signed-in operators get a **Follow my GPS** switch on the station page:
   while the page is open their position tracks the device, so driving the
   coverage area paints a real track on aprs.fi through your gateway. Fix
@@ -182,7 +182,7 @@ no command line, no cron.
 
 Nothing about a particular station is in the code. `data/config.json` holds
 everything you enter and is ignored by git; the repository ships with defaults
-only. To publish your own fork you change nothing — just don't commit `data/`.
+only. To publish your own fork you change nothing. Just don't commit `data/`.
 
 ### File layout
 
@@ -233,7 +233,7 @@ tile and tells you whether it worked, so you are not left guessing.
 
 | Provider | Good for |
 |---|---|
-| **OpenTopoMap** *(default)* | Contour lines and relief shading — the most useful one for working out why a {BAND} path does or does not close. |
+| **OpenTopoMap** *(default)* | Contour lines and relief shading. The most useful one for working out why a {BAND} path does or does not close. |
 | OpenStreetMap | Roads, towns, trails. The sensible general-purpose choice. |
 | Carto Positron | Very pale, so markers and range rings stay readable on top. |
 | Esri World Imagery | Satellite photography — spot the treeline in the path. |
@@ -244,11 +244,11 @@ tile and tells you whether it worked, so you are not left guessing.
 
 These are free services on donated infrastructure, so the proxy is bounded:
 
-- **Coverage radius** (`tile_radius_km`, default 150 km) — tiles outside it are
+- **Coverage radius** (`tile_radius_km`, default 150 km) Tiles outside it are
   refused with a 404. Without this your portal would be an open world-wide tile
   proxy for anyone who found the URL.
-- **Maximum zoom** (default 16) — plenty for path work.
-- **Disk cache** (default: keep for 90 days) — a busy night costs the provider a
+- **Maximum zoom** (default 16)  Plenty for path work.
+- **Disk cache** (default: keep for 90 days)  A busy night costs the provider a
   few hundred tiles once, and nothing after that.
 - A descriptive `User-Agent` identifying the station, as the OSM tile policy
   requires.
@@ -277,7 +277,7 @@ With tile fetching off, that directory is used automatically if it exists.
 ## Local tools: the services registry
 
 Anything else you host on this box becomes a launch card on the portal. It is all
-config — **admin → Tools** — so adding one later never means editing code.
+config — **admin → Tools**  So adding one later never means editing code.
 
 Each entry has a name, a URL or path, an icon, a one-line description, and five
 switches:
@@ -308,7 +308,7 @@ second time:
 ```
 
 Ham Radio Studio keeps callsign, grid, latitude and longitude in its **Station**
-panel — those are exactly these four fields. A snippet to read them on load:
+panel. Those are exactly these four fields. A snippet to read them on load:
 
 ```js
 // Prefill Station settings when opened from the {CALL} portal.
@@ -336,7 +336,7 @@ panel — those are exactly these four fields. A snippet to read them on load:
 })();
 ```
 
-Only tick that switch for apps you host yourself — it puts the operator's position
+Only tick that switch for apps you host yourself. Tt puts the operator's position
 in a URL, which lands in browser history and any log the target keeps.
 
 ### A note on Ham Radio Studio over this network
@@ -344,8 +344,8 @@ in a URL, which lands in browser history and any log the target keeps.
 The reason it earns a place on a local network is **Online Link**: a point-to-point
 Opus audio link between two browsers. One operator creates a link, sends the URL
 (the portal's own message panel is the obvious way to hand it over), the other
-joins, one picks TX and one picks RX. Everything sent from a mode tab — CW, RTTY,
-PSK31, Hellschreiber, Olivia, SSTV — travels as audio over the {BAND} link and
+joins, one picks TX and one picks RX. Everything sent from a mode tab  CW, RTTY,
+PSK31, Hellschreiber, Olivia, SSTV  travels as audio over the {BAND} link and
 decodes on the far end. **Two hams on this network can work each other in any
 digital mode without a transmitter, an antenna, or a watt on the air.**
 
@@ -355,7 +355,7 @@ live NOAA solar data plus both stations' locations, band, power and antennas to
 decide whether the signal would really have made it. So a marginal path stays
 marginal, and practising on it teaches something.
 
-That is what the `pass_station` switch is really for here — the callsign, grid and
+That is what the `pass_station` switch is really for here. The callsign, grid and
 coordinates the portal hands over are exactly what the propagation model needs to
 place the operator.
 
